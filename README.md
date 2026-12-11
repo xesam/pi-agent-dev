@@ -1,7 +1,6 @@
 # Pi Agent 入门到实战教程：从认识、使用到扩展，动手搭建一个多角色 Agent 团队
 
-> 目标读者：第一次接触 AI Agent 的工程师。
-> 读完这篇教程你会：
+> 写给第一次接触 AI Agent 的工程师。这是一份结伴动手的学习笔记，沿着章节往下走，我们会一起：
 > 1. 理解「AI Agent」和「Agent Loop」到底是什么；
 > 2. 能安装、配置、日常使用 Pi Agent（`@earendil-works/pi-coding-agent`）；
 > 3. 掌握 Pi 的三种扩展方式：Extensions（工具/命令/事件）、Skills、Prompt Templates；
@@ -17,32 +16,32 @@
 
 ### 第一部分：基础（概念 + 使用）
 
-| 编号 | 标题 | 文件 | 你会学到什么 |
+| 编号 | 标题 | 文件 | 一起探索 |
 |---|---|---|---|
-| 第 1 章 | 什么是 AI Agent？ | [`chapters/01-什么是AI-Agent.md`](chapters/01-什么是AI-Agent.md) | Agent Loop 的核心概念 + 常见误解 + 动手验证 |
-| 第 2 章 | 认识 Pi Agent | [`chapters/02-认识Pi-Agent.md`](chapters/02-认识Pi-Agent.md) | Pi 的设计哲学 + 与其他工具对比 + 适合场景 |
-| 第 3 章 | 安装与第一次运行 | [`chapters/03-安装与第一次运行.md`](chapters/03-安装与第一次运行.md) | 安装、认证、第一次跑 + FAQ 排错 |
-| 第 4 章 | 日常使用 | [`chapters/04-日常使用.md`](chapters/04-日常使用.md) | 界面操作、Slash 命令、非交互模式 + 动手练习 |
+| 第 1 章 | 什么是 AI Agent？ | [`chapters/01-什么是AI-Agent.md`](chapters/01-什么是AI-Agent.md) | 一起理解 Agent Loop、澄清常见误解并动手观察 |
+| 第 2 章 | 认识 Pi Agent | [`chapters/02-认识Pi-Agent.md`](chapters/02-认识Pi-Agent.md) | 了解 Pi 的设计哲学、特点和适用场景 |
+| 第 3 章 | 安装与第一次运行 | [`chapters/03-安装与第一次运行.md`](chapters/03-安装与第一次运行.md) | 一起完成安装、认证和首次运行，并排查常见问题 |
+| 第 4 章 | 日常使用 | [`chapters/04-日常使用.md`](chapters/04-日常使用.md) | 熟悉界面、Slash 命令和非交互模式，完成动手练习 |
 
 ### 第二部分：动手扩展（从零到第一个 Extension）
 
-| 编号 | 标题 | 文件 | 你会做什么 | 代码量 |
+| 编号 | 标题 | 文件 | 一起动手 | 代码量 |
 |---|---|---|---|---|
-| 第 5 章 | 扩展 Pi 的三种方式 | [`chapters/05-扩展Pi的三种方式.md`](chapters/05-扩展Pi的三种方式.md) | 三种扩展机制的概览和 API 参考 | — |
-| 第 5b 章 | 动手：第一个 Prompt Template | [`chapters/05b-动手第一个Prompt模板.md`](chapters/05b-动手第一个Prompt模板.md) | 创建 `/review`、`/commit` 模板 | 0 行 |
-| 第 5c 章 | 动手：第一个 Skill | [`chapters/05c-动手第一个Skill.md`](chapters/05c-动手第一个Skill.md) | 创建编码规范 Skill，体验渐进式披露 | 0 行 |
-| 第 5d 章 | 动手：第一个 Extension | [`chapters/05d-动手第一个Extension.md`](chapters/05d-动手第一个Extension.md) | 写自定义工具 + 事件拦截（两个 mini-lab） | ~20 行 |
+| 第 5 章 | 扩展 Pi 的三种方式 | [`chapters/05-扩展Pi的三种方式.md`](chapters/05-扩展Pi的三种方式.md) | 一起认识三种扩展机制及其 API | — |
+| 第 5b 章 | 动手：第一个 Prompt Template | [`chapters/05b-动手第一个Prompt模板.md`](chapters/05b-动手第一个Prompt模板.md) | 一起创建 `/review`、`/commit` 模板 | 0 行 |
+| 第 5c 章 | 动手：第一个 Skill | [`chapters/05c-动手第一个Skill.md`](chapters/05c-动手第一个Skill.md) | 一起创建编码规范 Skill，体验渐进式披露 | 0 行 |
+| 第 5d 章 | 动手：第一个 Extension | [`chapters/05d-动手第一个Extension.md`](chapters/05d-动手第一个Extension.md) | 一起写自定义工具并拦截事件（两个 mini-lab） | ~20 行 |
 
 ### 第三部分：实战示例（从单角色到多角色到 SDK）
 
-| 编号 | 标题 | 文件 | 你会做什么 | 代码量 |
+| 编号 | 标题 | 文件 | 一起动手 | 代码量 |
 |---|---|---|---|---|
-| 第 6a 章 | 实战 Level-1：单角色 Subagent | [`chapters/06a-实战单角色Subagent.md`](chapters/06a-实战单角色Subagent.md) | 用 `createAgentSession` 创建只读审查员 | ~60 行 |
-| 第 6b 章 | 实战 Level-2：安全编码守卫 | [`chapters/06b-实战安全编码守卫.md`](chapters/06b-实战安全编码守卫.md) | 路径保护 + 命令拦截 + 状态持久化 | ~80 行 |
-| 第 6c 章 | 实战 Level-2.5：数据分析与报表生成 | [`chapters/06c-实战数据分析与报表.md`](chapters/06c-实战数据分析与报表.md) | 两 Agent 两次交接结构化产物；代码算数 + 模型判断 | ~300 行 |
-| 第 6d 章 | 实战 Level-3：多角色 Agent 团队 | [`chapters/06d-实战多角色Agent团队.md`](chapters/06d-实战多角色Agent团队.md) | PM → Coder → Reviewer 三角色协作 | ~230 行 |
-| 第 6e 章 | 实战 Level-4：用 SDK 嵌入 Pi | [`chapters/06e-实战SDK嵌入Pi.md`](chapters/06e-实战SDK嵌入Pi.md) | 把 Pi 嵌入 CI 代码审查脚本 | 见完整示例 |
-| 第 6f 章 | 调试与观测 | [`chapters/06f-调试与观测.md`](chapters/06f-调试与观测.md) | 观测 Leader/子 Agent 行为，隔离角色测试，排错路径 | — |
+| 第 6a 章 | 实战 Level-1：单角色 Subagent | [`chapters/06a-实战单角色Subagent.md`](chapters/06a-实战单角色Subagent.md) | 一起用 `createAgentSession` 创建只读审查员 | ~60 行 |
+| 第 6b 章 | 实战 Level-2：安全编码守卫 | [`chapters/06b-实战安全编码守卫.md`](chapters/06b-实战安全编码守卫.md) | 一起实现路径保护、命令拦截和状态持久化 | ~80 行 |
+| 第 6c 章 | 实战 Level-2.5：数据分析与报表生成 | [`chapters/06c-实战数据分析与报表.md`](chapters/06c-实战数据分析与报表.md) | 一起设计两 Agent 的结构化交接；代码算数、模型做判断 | ~300 行 |
+| 第 6d 章 | 实战 Level-3：多角色 Agent 团队 | [`chapters/06d-实战多角色Agent团队.md`](chapters/06d-实战多角色Agent团队.md) | 一起搭建 PM → Coder → Reviewer 三角色协作 | ~230 行 |
+| 第 6e 章 | 实战 Level-4：用 SDK 嵌入 Pi | [`chapters/06e-实战SDK嵌入Pi.md`](chapters/06e-实战SDK嵌入Pi.md) | 一起把 Pi 嵌入 CI 代码审查脚本 | 见完整示例 |
+| 第 6f 章 | 调试与观测 | [`chapters/06f-调试与观测.md`](chapters/06f-调试与观测.md) | 一起观察 Leader/子 Agent，隔离角色测试并排错 | — |
 
 ### 第四部分：进阶与参考
 

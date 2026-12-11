@@ -1,10 +1,10 @@
 ## 第 6a 章：实战 Level-1：单角色 Subagent
 
-你已经会写简单的 Extension 了（上一章的两个 mini-lab）。现在更进一步——用 `createAgentSession` 创建一个**独立的子 Agent 会话**，让它扮演"代码审查员"的角色。
+上一章我们通过两个 mini-lab 初次接触了 Extension。这一章继续往前一步：用 `createAgentSession` 创建一个**独立的子 Agent 会话**，让它扮演“代码审查员”。
 
 这是 Ch6d 多角色团队的基础。但在这一章里，我们只做**一个角色**，不做编排循环，不做熔断——先把"子 Agent = 独立会话"这个核心概念消化掉。
 
-> **代码量**：约 60 行。读完本章你能在 30 分钟内亲手跑通一个"写完代码 → 自动叫审查员检查 → 汇报"的流程。
+> **代码量**：约 60 行。预计 30 分钟左右，我们会一起跑通“写完代码 → 调用审查员检查 → 汇报”的流程。
 
 ### 6a.1 我们要做什么
 
@@ -32,7 +32,7 @@ Pi 根据审查意见决定是否需要修改
 
 ### 6a.2 核心概念：什么是子 Agent 会话
 
-回顾第 1 章：Agent Loop = "模型决定 → 工具执行 → 结果喂回 → 再决定"的循环。一段对话 + 一组工具 + 一个系统提示词 = 一个 Agent。
+回到第 1 章的 Agent Loop：模型决定 → 工具执行 → 结果返回 → 再决定。一段对话、一组工具和一份系统提示词，组合起来就构成一个 Agent。
 
 Pi 的 SDK 提供 `createAgentSession()`，可以在 Extension 内部**创建另一个独立的 Agent 会话**：
 
@@ -176,7 +176,7 @@ export default function (pi: ExtensionAPI) {
 
 ### 6a.4 代码逐段解释
 
-**先认清新出场的三个核心对象**——这段代码第一次把 SDK 的几个关键对象摆到一起，后面 6c/6d 还会反复用它们：
+**先认识三个核心对象**——这段代码把 SDK 的几个关键对象放到了一起，后面 6c/6d 还会继续用到：
 
 - **`ModelRuntime`** — "模型连接配置"对象。它封装了"用哪个模型、用什么认证"这套东西——`ModelRuntime.create()` 会去读 `~/.pi/agent/` 下你在 CLI 里 `/login` 存的配置。创建子会话时必须传一个 `modelRuntime`，子会话才知道用哪个模型去想问题。它初始化有成本，所以代码里用 `getRuntime()` 缓存了一份复用，而不是每次 delegate 都新建。
 
@@ -184,7 +184,7 @@ export default function (pi: ExtensionAPI) {
 
 - **`session`（`createAgentSession` 返回的）** — "一个独立 Agent 会话的句柄"。拿到它就等于拥有了一段独立的 Agent Loop：`session.prompt(任务)` 驱动它去想问题、`session.subscribe(回调)` 订阅它吐出的文字和事件、`session.abort()` 打断它、`session.dispose()` 清理资源。本例主要使用这四个方法；会话还有状态读取、排队消息等接口。理解了"session = 一段可驱动的独立 Agent Loop"，这章的代码就读懂了一半。
 
-下面按代码顺序逐段看。
+下面我们按代码顺序逐段拆解。
 
 **① 系统提示词（REVIEWER_PROMPT）**
 
@@ -192,7 +192,7 @@ export default function (pi: ExtensionAPI) {
 const REVIEWER_PROMPT = "你是代码审查员。只读代码，不要修改任何文件..."
 ```
 
-这跟你在 AGENTS.md 里写的内容本质一样——一段告诉模型"你是谁、该怎么做事"的文字。区别是这里只给子会话用，主会话看不到。
+这和 AGENTS.md 的作用相似：都是告诉模型“当前角色是谁、应该如何工作”。区别在于，这段提示词只提供给 Reviewer 子会话，主会话不会看到。
 
 **② 工具白名单（REVIEWER_TOOLS）**
 
@@ -230,7 +230,7 @@ const { session } = await createAgentSession({
 });
 ```
 
-每一个选项都值得记住：
+这些选项分别承担不同职责：
 - `SessionManager.inMemory()` — 子会话用完即弃，不写文件
 - `resourceLoader` + `systemPromptOverride` — 替换基础系统提示词，只给 Reviewer 的人设（早期版本里这个选项直接在 `createAgentSession` 上，后来移到了 ResourceLoader——角色人设本质上是"会话加载哪些资源"的一部分，所以被归进了 loader）
 - `appendSystemPromptOverride: () => []` — 不让 `APPEND_SYSTEM.md` 的内容追加到 Reviewer 的提示词后面（否则角色人设会被"污染"）
@@ -295,7 +295,7 @@ Pi 写完后，再让它审查：
 帮我审查一下刚才写的 debounce 函数
 ```
 
-你会看到 Pi 调用 `delegate_to_reviewer` 工具，然后一个 Reviewer 子会话被启动——它会 `read` 刚才写的文件，检查代码，返回审查意见。Pi 根据审查意见向你汇报。
+运行后，Pi 会调用 `delegate_to_reviewer` 工具并启动 Reviewer 子会话。Reviewer 读取刚才写入的文件、检查代码并返回意见，Pi 再根据审查结果汇报。
 
 ### 6a.6 排错提示
 
@@ -320,7 +320,7 @@ Pi 写完后，再让它审查：
 | — | `MAX_CODER_DELEGATIONS` 熔断 |
 | — | `/team` 命令和 Leader 编排 prompt |
 
-如果你读懂了这 60 行，Ch6d 的 230 行只是在"更多角色"和"更安全"两个方向上展开——没有新的核心 API。
+理解这 60 行之后，再看 Ch6d 的 230 行代码，就能看到它主要沿着“增加角色”和“加强安全性”两个方向扩展，没有引入新的核心 API。
 
 ---
 

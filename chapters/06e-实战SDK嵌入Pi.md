@@ -1,15 +1,15 @@
 ## 第 6e 章：实战 Level-4：用 SDK 嵌入 Pi
 
-到目前为止，所有章节都是在 `pi` 的交互式 CLI 里使用 Pi。但 Pi 不只是 CLI——它提供了完整的 SDK，让你在自己的 Node.js 程序里创建 Agent 会话、驱动 Agent Loop、收集结果。
+到目前为止，我们都在 `pi` 的交互式 CLI 里使用 Pi。Pi 也提供了完整的 SDK，可以在 Node.js 程序中创建 Agent 会话、驱动 Agent Loop 并收集结果。
 
-> **本章目标**：读完本章你能把 Pi 嵌入 CI 脚本、自动化工具、Web 后端等任何 Node.js 场景。
+> **本章目标**：通过一个 CI 审查脚本，一起了解如何在 Node.js 程序中嵌入 Pi；同样的方式也能用于自动化工具或 Web 后端。
 
 ### 6e.1 SDK 是什么
 
 Pi 的 npm 包 `@earendil-works/pi-coding-agent` 同时导出了两层东西：
 
-- **CLI 层**（你一直在用的）：`pi` 命令、交互式 TUI、Slash 命令……
-- **SDK 层**（本章要用的）：`createAgentSession()` 等函数，让你在代码里直接创建和操控 Agent 会话
+- **CLI 层**：`pi` 命令、交互式 TUI、Slash 命令……
+- **SDK 层**（本章会用到）：`createAgentSession()` 等函数，用于在代码中创建和操控 Agent 会话
 
 关键函数只有一个：
 
@@ -23,7 +23,7 @@ await session.prompt("你的任务");
 session.dispose();
 ```
 
-这跟 Ch6a/Ch6d 里在 Extension 内部用的 `createAgentSession` 是**同一个 API**——多角色扩展里创建子会话用的就是 SDK。区别只是：Extension 里你是被 Pi 调用的，而 SDK 里你是调用方。
+这跟 Ch6a/Ch6d 在 Extension 内使用的 `createAgentSession` 是**同一个 API**——多角色扩展创建子会话时用的就是 SDK。区别在于调用关系：Extension 由 Pi 调用，独立 SDK 程序则由我们主动调用 Pi。
 
 ### 6e.2 场景：CI 代码审查脚本
 
@@ -293,7 +293,7 @@ Ch6d（多角色团队）           → Extension 内用 SDK 创建多个子会�
 Ch6e（SDK 嵌入）             → 你自己调用 SDK          ← 本章
 ```
 
-Ch6d 和 Ch6e 是同一套 API 的两种用法：在 Extension 里用（Ch6d），和在自己程序里用（Ch6e）。理解了这一层，你就完全掌握了 Pi 的扩展生态。
+Ch6d 和 Ch6e 展示了同一套 API 的两种用法：在 Extension 里调用，或在独立程序中调用。把这层关系串起来，就能看到 Pi 扩展生态如何从 CLI 延伸到自己的应用。
 
 ---
 

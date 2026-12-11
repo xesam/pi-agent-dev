@@ -1,18 +1,18 @@
 ## 第 5c 章：动手——你的第一个 Skill
 
-上一章你用 10 分钟创建了 Prompt Template——零代码，就是一个 `.md` 文件。这一章再进一步，创建一个 Skill：仍然不需要写 TypeScript，但比模板多了一层"按需加载"的智能。
+上一章我们用一个 `.md` 文件创建了 Prompt Template。这一章再进一步，创建一个 Skill：同样不需要写 TypeScript，同时加入“按需加载”的知识。
 
 > **预计时间**：15 分钟。
 
 ### 5c.1 场景：让 Pi 自动遵循编码规范
 
-你的团队有一份编码规范（命名约定、错误处理方式、注释风格等）。你希望 Pi 在写代码时自动遵循，但又不想每次对话都把整份规范贴进去——那会浪费大量 context。
+假设团队有一份编码规范，涵盖命名、错误处理和注释风格。我们希望 Pi 在相关编码任务中能参考它，又不想每次对话都把整份规范贴进上下文。
 
 Skill 的解决方案叫**渐进式披露**：启动时只把 Skill 的"名字 + 一句话描述"塞进系统提示词（几十个 token），模型觉得任务匹配时才去读完整内容（可能几千 token）。这样装几十个 Skill 也不会把上下文塞爆。
 
 ### 5c.2 动手：创建 `code-style-guide` Skill
 
-**第 1 步**：在项目目录下创建目录结构：
+**第 1 步**：在项目目录下创建以下结构：
 
 ```
 你的项目/
@@ -24,7 +24,7 @@ Skill 的解决方案叫**渐进式披露**：启动时只把 Skill 的"名字 +
                 └── check-style.sh
 ```
 
-**第 2 步**：在 `SKILL.md` 里写入：
+**第 2 步**：把下面内容写入 `SKILL.md`：
 
 ```markdown
 ---
@@ -58,7 +58,7 @@ bash .pi/skills/code-style-guide/scripts/check-style.sh src/
 脚本只粗筛 `console.log` 和未使用 `TODO(...)` 标记的 TODO，不验证括号内的日期、负责人或其他规范；风格提示不影响退出码，目录不存在或扫描失败则非零退出。若 Skill 安装在其他位置，先以本 SKILL.md 所在目录定位 `scripts/check-style.sh`，仍从项目根目录运行。
 ```
 
-**注意 frontmatter 里的 `description`**——这是整条 Skill 最关键的字段。模型就是看它来决定"现在这个任务要不要去读完整的 SKILL.md"。写得好模型就会在写代码时自动加载它，写得差模型就会忽略它。
+frontmatter 里的 `description` 尤其重要：模型会参考它判断当前任务是否与 Skill 相关、是否需要读取完整的 `SKILL.md`。描述清楚适用场景和用途，通常更容易在相关任务中触发。
 
 **好的 description**：
 > 在编写或修改 TypeScript 代码时使用，确保命名、错误处理和注释风格符合团队约定。
@@ -120,7 +120,7 @@ pi
 帮我写一个获取用户信息的函数 fetchUser
 ```
 
-观察模型的行为——它可能会先 `read` 一下 `SKILL.md`（渐进式披露的体现），然后按照规范写代码。如果你发现模型没有自动加载 Skill，可以用 `/skill:code-style-guide` 强制触发。
+观察模型的行为：它可能先读取 `SKILL.md`（渐进式披露的体现），再参考规范编写代码。如果没有自动加载，可以用 `/skill:code-style-guide` 显式触发。
 
 ### 5c.3 对比实验：Skill vs AGENTS.md
 
@@ -196,7 +196,7 @@ Pi 还支持从其他 Agent 工具（Claude Code、OpenAI Codex）的 Skill 目�
 - frontmatter 的 `description` 是"触发器"——写得好模型才用，写得差模型会忽略
 - 渐进式披露 = 启动时只加载 description，任务匹配才读正文——节省 context
 - 附带 `scripts/` 和 `references/` 让 Skill 成为真正的"操作手册"
-- **能用 Skill 解决的，别急着写 Extension**——下一章才是 Extension
+- **Skill 能满足需求时，可以先从 Skill 开始**——下一章再一起写 Extension
 
 ---
 
