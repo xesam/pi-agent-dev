@@ -15,7 +15,7 @@ import {
 import { StringEnum } from "@earendil-works/pi-ai";
 import { Type } from "typebox";
 
-// 新版 API：角色提示词的覆盖点从 createAgentSession 移到了 DefaultResourceLoader，
+// Pi 1.9.1 API：角色提示词的覆盖点在 DefaultResourceLoader，
 // 且自带的 loader 要手动 reload()。
 async function reviewerLoader(cwd: string, prompt: string) {
   const loader = new DefaultResourceLoader({

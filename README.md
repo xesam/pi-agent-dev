@@ -9,7 +9,7 @@
 
 参考资料：[Pi 官方仓库](https://github.com/earendil-works/pi) · [Pi 官方文档](https://pi.dev/docs/latest)
 
-> **⚠️ 关于版本**：Pi 尚未发布稳定版（1.0 之前），**API 会变**。本教程的代码基于教程写作/维护时验证过的版本（迁移到 0.87 系的 `DefaultResourceLoader` 角色提示词模式）；你手上的版本可能更新。如果照着教程写代码时遇到"选项不存在"、"类型不匹配"这类报错，**以你本地安装包的类型定义为准**（不是教程、也不是网上任何文章），处理方法见[第 5 章开头](chapters/05-扩展Pi的三种方式.md)的"API 不稳定怎么办"。
+> **⚠️ 关于版本**：本教程按 **Pi `1.9.1`** 验证。Pi 已进入 1.x，但 Extension/SDK API 仍可能在小版本中调整；运行示例时应以本地安装包的类型定义和官方文档为准。教程中提到的 `DefaultResourceLoader` 迁移是 0.87 系时期的历史背景，不代表当前版本会再次发生同样变化。如果遇到“选项不存在”“类型不匹配”等报错，先检查实际安装版本，再以本地 `.d.ts` 为准；排查方法见[第 5 章开头](chapters/05-扩展Pi的三种方式.md)。
 
 ---
 
@@ -74,7 +74,7 @@
 | `examples/level-2-safe-coder/` | 第 6b 章 | 安全编码守卫 | `cd` 进去 → `pi` → `/trust` → `/reload` |
 | `examples/level-2b-data-collector/` | 第 6c 章 | 数据分析与报表生成 | `cd` 进去 → `pi` → `/trust` → 对话描述分析要求 |
 | `examples/level-3-multi-role/` | 第 6d 章 | 多角色团队 | `cd` 进去 → `pi` → `/trust` → `/team <需求>` |
-| `examples/level-4-sdk-ci-reviewer/` | 第 6e 章 | SDK CI 审查脚本 | `npm install` → `node --experimental-strip-types ci-review.ts "<diff>"` |
+| `examples/level-4-sdk-ci-reviewer/` | 第 6e 章 | SDK CI 审查脚本 | `npm install` → `node --experimental-strip-types ci-review.ts "<diff>"`（按 Node.js 当前版本要求执行） |
 
 ---
 

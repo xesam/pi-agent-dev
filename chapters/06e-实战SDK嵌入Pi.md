@@ -57,7 +57,7 @@ import {
 import { StringEnum } from "@earendil-works/pi-ai";
 import { Type } from "typebox";
 
-// 新版 API：角色提示词的覆盖点从 createAgentSession 移到了 DefaultResourceLoader，
+// Pi 1.9.1 API：角色提示词的覆盖点在 DefaultResourceLoader，
 // 且自带的 loader 要手动 reload()。
 async function reviewerLoader(cwd: string, prompt: string) {
   const loader = new DefaultResourceLoader({
@@ -166,7 +166,7 @@ const modelRuntime = await ModelRuntime.create();
 **② `createAgentSession` 的关键选项**
 
 ```typescript
-// 新版 API：角色提示词的覆盖点在 ResourceLoader 上，不在 createAgentSession 选项里
+// Pi 1.9.1 API：角色提示词的覆盖点在 ResourceLoader 上，不在 createAgentSession 选项里
 const loader = new DefaultResourceLoader({
   cwd,                                   // 工作目录
   agentDir: getAgentDir(),               // 全局配置目录
@@ -246,7 +246,7 @@ node --experimental-strip-types ci-review.ts "$(git diff --cached)"
 # 缺少参数或暂存区没有改动时退出 2；不会自动调用 bash 获取 diff
 ```
 
-> **运行环境**：按所安装 Pi 包的 `engines.node` 选择 Node 版本；本次核验的 Pi 1.4.0 要求 Node.js ≥22.19.0。上面使用 Node 的类型擦除功能直接运行 `.ts`；`tsx` 或预先编译只改变 TypeScript 的运行方式，不能降低 Pi 自身的 Node 版本要求。
+> **运行环境**：按所安装 Pi 包的 `engines.node` 选择 Node 版本；本章按 Pi 1.9.1 核验，要求 Node.js ≥22.19.0。上面使用 Node 的类型擦除功能直接运行 `.ts`；`tsx` 或预先编译只改变 TypeScript 的运行方式，不能降低 Pi 自身的 Node 版本要求。
 
 ### 6e.6 SDK vs CLI：什么时候用哪个
 

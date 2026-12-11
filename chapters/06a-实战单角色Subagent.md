@@ -89,7 +89,7 @@ function getRuntime() {
   return sharedRuntime;
 }
 
-// 角色提示词的覆盖点在 ResourceLoader 上（新版 API）。
+// 角色提示词的覆盖点在 ResourceLoader 上（Pi 1.9.1 API）。
 // 自带的 loader 不会被 createAgentSession 自动 reload，必须手动调一次。
 async function roleLoader(cwd: string, prompt: string) {
   const loader = new DefaultResourceLoader({
@@ -207,7 +207,7 @@ const REVIEWER_TOOLS = ["read", "grep", "find", "ls"];
 角色人设的注入点值得多说一句：它不在 `createAgentSession` 的选项里，而在 **ResourceLoader** 上——
 
 ```typescript
-// 新版 API：systemPromptOverride 移到了 DefaultResourceLoader。
+// Pi 1.9.1 API：systemPromptOverride 位于 DefaultResourceLoader。
 // 自带的 loader 不会被 createAgentSession 自动 reload，必须手动调一次。
 async function roleLoader(cwd: string, prompt: string) {
   const loader = new DefaultResourceLoader({

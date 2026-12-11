@@ -21,7 +21,7 @@ This is a tutorial repository, not an application. It contains:
   - `level-2-safe-coder/` — safe coder extension (Ch 6b)
   - `level-4-sdk-ci-reviewer/` — SDK CI review script (Ch 6d)
 
-There is no build system, package manager lockfile, test suite, or CI in this repo — `package.json` files only declare `peerDependencies`/`dependencies` so the extensions can be installed as Pi packages; they are not meant to be `npm install`ed and run standalone.
+There is no build system, test suite, or CI in this repo. Most `package.json` files only declare `peerDependencies`/`dependencies` so the extensions can be installed as Pi packages; they are not meant to be `npm install`ed and run standalone. The Level-2.5 data-analysis example also carries a generated `package-lock.json` to pin its Pi 1.9.1 verification dependencies.
 
 ## Working in this repo
 

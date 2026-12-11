@@ -80,7 +80,7 @@ function getSharedModelRuntime() {
   return sharedModelRuntimePromise;
 }
 
-// 角色提示词的覆盖点在 ResourceLoader 上（新版 API：
+// 角色提示词的覆盖点在 ResourceLoader 上（Pi 1.9.1 API：
 // systemPromptOverride 从 createAgentSession 移到了 DefaultResourceLoader）。
 // 注意：自带的 loader 不会被 createAgentSession 自动 reload，必须手动调一次。
 async function roleLoader(cwd: string, prompt: string) {

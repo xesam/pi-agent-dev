@@ -36,7 +36,7 @@ function getRuntime() {
   return sharedRuntime;
 }
 
-// 角色提示词的覆盖点在 ResourceLoader 上（新版 API）。
+// 角色提示词的覆盖点在 ResourceLoader 上（Pi 1.9.1 API）。
 // 自带的 loader 不会被 createAgentSession 自动 reload，必须手动调一次。
 async function roleLoader(cwd: string, prompt: string) {
   const loader = new DefaultResourceLoader({
